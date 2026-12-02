@@ -16,12 +16,6 @@ const phone = {
   locale: 'es-AR',
   timezoneId: 'America/Argentina/Buenos_Aires',
 }
-const desktop = {
-  viewport: { width: 1280, height: 800 },
-  deviceScaleFactor: 1.5,
-  locale: 'es-AR',
-  timezoneId: 'America/Argentina/Buenos_Aires',
-}
 const shot = (page, name, opts = {}) => page.screenshot({ path: `${OUT}/${name}.png`, ...opts })
 const settle = (page) => page.waitForTimeout(900)
 

@@ -9,6 +9,7 @@ Pensado para Argentina: español rioplatense, pesos, zona horaria de Buenos Aire
 
 <br />
 
+[![CI](https://github.com/kilorito2/takitho/actions/workflows/ci.yml/badge.svg)](https://github.com/kilorito2/takitho/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)

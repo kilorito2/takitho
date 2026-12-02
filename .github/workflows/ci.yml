@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Typecheck, lint, tests y build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck, lint, formato, guard y core compartido
+        run: npm run check:fast
+
+      - name: Tests
+        run: npm test
+
+      - name: Arquitectura (dependency-cruiser)
+        run: npm run deps:check
+
+      - name: Build
+        run: npm run build
+
+      - name: Presupuesto de JS (size-limit)
+        run: npm run size
